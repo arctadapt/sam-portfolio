@@ -77,3 +77,16 @@ h1{font-size:clamp(2.7rem,7vw,5rem);font-weight:700;margin:1.2rem 0 .8rem}.w{dis
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.stats{grid-template-columns:repeat(2,1fr)}.grid,.education-grid{grid-template-columns:1fr}.skills div{grid-template-columns:1fr;gap:.6rem}
 .burger{display:block}.menu{position:fixed;inset:64px 0 auto;flex-direction:column;align-items:flex-start;gap:1rem;padding:1.4rem 1.25rem;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .45s var(--ease);z-index:-1}.menu.open{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.w b{transform:none}}
+
+/* Progressive motion: content and navigation remain usable without the CDN. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+html.motion-enhanced .skills-motion { overflow: clip; }
+@media (min-width: 1000px) and (min-height: 640px) {
+  html.motion-enhanced .skills { display:flex; gap:1.2rem; width:max-content; max-width:none; }
+  html.motion-enhanced .skills > div { flex:0 0 min(480px,42vw); width:min(480px,42vw); display:flex; flex-direction:column; align-items:flex-start; padding:1.5rem; background:var(--surf); border:1px solid var(--line); border-radius:var(--r); }
+  html.motion-enhanced .skills > div.rv { opacity:1; transform:none; transition:none; }
+}
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity:1; transform:none; } }
