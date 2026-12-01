@@ -10,6 +10,7 @@ A responsive, single-page developer portfolio built with HTML, CSS, and JavaScri
 
 | Project | Description | Live Demo |
 | --- | --- | --- |
+| **Hubin Apps** | Multi-role career and industry relations platform with separate Next.js frontend, Express REST API, alumni management, recruitment, and CV builder. [Frontend](https://github.com/arctadapt/fe-hubin-apps) · [Backend](https://github.com/arctadapt/be-hubin-apps) | [Visit Hubin Apps](https://fe-hubin-apps.vercel.app/) |
 | **Étudiant** | Online snack ordering website with menu catalog, cart, WhatsApp checkout, user accounts, and admin dashboard. | [Visit Étudiant](https://etudiant-ux.vercel.app/) |
 | **Arsiva** | School inventory and room borrowing management system with request approvals and borrowing history. | [Visit Arsiva](https://v0-arsiva.vercel.app/) |
 | **School Sync** | School gate permissions, lateness records, inter-campus transfers, and administrative workflows. | [Visit School Sync](https://school-sync-nextjs.vercel.app/) |
