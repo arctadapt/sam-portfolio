@@ -24,7 +24,7 @@
       <li><a href="#proyek">Proyek</a></li>
       <li><a href="#keahlian">Keahlian</a></li>
       <li><a href="#kontak">Kontak</a></li>
-      <li><a class="btn small" href="cv.pdf" target="_blank" rel="noopener">Unduh CV</a></li>
+      <li><a class="btn small" href="cv.pdf?v=20261222" target="_blank" rel="noopener">Unduh CV</a></li>
     </ul>
     <button class="icon-btn" id="theme" aria-label="Ganti tema"><span class="knob"></span></button>
     <button class="icon-btn burger" id="burger" aria-label="Buka menu" aria-expanded="false"><i></i><i></i></button>
@@ -43,19 +43,20 @@
   <aside class="term" aria-label="Ringkasan hasil kerja" data-tilt>
     <div class="term-bar"><i></i><i></i><i></i><span>portfolio.log — sam</span></div>
     <ol class="term-body" id="term">
-      <li data-t="simpel-mutu: SPMI → Renstra → Monev → AMI → Akreditasi" data-r="ok">PASS</li>
-      <li data-t="neo-integrator: Excel → staging → validasi → PostgreSQL" data-r="ok">PASS</li>
-      <li data-t="migrant-center: jobs → placements → courses → digital card" data-r="ok">PASS</li>
-      <li data-t="employee-data: profil → kerabat → dokumen" data-r="ok">PASS</li>
-      <li data-t="input nilai: beberapa hari → ±1 hari" data-r="ok">PASS</li>
+      <li data-label="WORK" data-t="simpel-mutu: SPMI → Monev → AMI">simpel-mutu: SPMI → Monev → AMI</li>
+      <li data-label="WORK" data-t="neo-integrator: staging → validasi data">neo-integrator: staging → validasi data</li>
+      <li data-label="WORK" data-t="migrant-center: REST API &amp; karier">migrant-center: REST API &amp; karier</li>
+      <li data-label="APP" data-t="hubin-apps: alumni → karier → CV">hubin-apps: alumni → karier → CV</li>
+      <li data-label="APP" data-t="school-sync: operasional sekolah">school-sync: operasional sekolah</li>
+      <li data-label="TEST" data-t="arctify: 10/10 unit test scanner">arctify: 10/10 unit test scanner</li>
     </ol>
-    <p class="term-sum" id="sum"><b>5</b> lulus, <b>0</b> gagal</p>
+    <p class="term-sum" id="sum"><b id="term-project-count">10</b> proyek terdokumentasi <span>·</span> <b>10/10</b> tes scanner Arctify</p>
   </aside>
 </header>
 
 <section class="stats wrap" aria-label="Pencapaian utama">
   <div><strong data-n="1">0</strong><span>tahun pengalaman profesional</span></div>
-  <div><strong data-n="8">0</strong><span>proyek dalam portofolio</span></div>
+  <div><strong id="project-count" data-n="10">10</strong><span>proyek dalam portofolio</span></div>
   <div><strong data-n="100" data-suf="+">0</strong><span>data karyawan terkelola</span></div>
   <div><strong>±1 hari</strong><span>proses input nilai, dari beberapa hari</span></div>
 </section>
@@ -96,9 +97,17 @@
 
 <section id="proyek" class="wrap sec">
   <h2 class="rv">Proyek</h2>
-  <p class="sub rv">Klik kartu untuk melihat detail.</p>
-  <div class="grid">
-    <article class="card rv" data-tilt>
+  <p class="sub rv">Pilih kategori dan buka kartu untuk melihat detail proyek.</p>
+  <div class="project-toolbar" id="project-toolbar" hidden>
+    <div class="project-filters" role="group" aria-label="Kategori proyek">
+      <button type="button" data-project-filter="all" aria-pressed="true" aria-controls="project-grid">Semua</button>
+      <button type="button" data-project-filter="work" aria-pressed="false" aria-controls="project-grid">Profesional</button>
+      <button type="button" data-project-filter="personal" aria-pressed="false" aria-controls="project-grid">Pribadi</button>
+    </div>
+    <p class="project-result" id="project-result" role="status" aria-live="polite"></p>
+  </div>
+  <div class="grid project-grid" id="project-grid">
+    <article class="card rv" data-tilt data-category="work">
       <button class="card-h" aria-expanded="false">
         <span class="when">PT. Pakuan Pajajaran Anyar · 2026</span>
         <h3>SIMPEL-MUTU (SIAMI)</h3>
@@ -111,7 +120,7 @@
         <li>Audit Mutu Internal digital: penugasan, checklist, temuan, CAPA, tanda tangan digital, dokumen ber-QR, audit trail, dan laporan PDF/Excel.</li>
       </ul></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="work">
       <button class="card-h" aria-expanded="false">
         <span class="when">PT. Pakuan Pajajaran Anyar · 2026</span>
         <h3>Campus Integrator</h3>
@@ -125,7 +134,7 @@
         <li>Mencatat aktivitas untuk membantu pelacakan perubahan dan proses sinkronisasi.</li>
       </ul></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="work">
       <button class="card-h" aria-expanded="false">
         <span class="when">PT. Pakuan Pajajaran Anyar · 2026</span>
         <h3>Migrant Center</h3>
@@ -141,7 +150,7 @@
         <li>Keamanan API dengan Helmet, CORS whitelist, dan rate limiting.</li>
       </ul></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="work">
       <button class="card-h" aria-expanded="false">
         <span class="when">PT. Walden Global Services · 2024</span>
         <h3>Data Center Management</h3>
@@ -156,7 +165,7 @@
         <li>Fitur notifikasi dan reset password melalui OTP email.</li>
       </ul></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="personal">
       <button class="card-h" aria-expanded="false">
         <span class="when">Proyek pribadi · 2026 · Live Demo</span>
         <h3>Hubin Apps — Career &amp; Industry Relations</h3>
@@ -174,7 +183,7 @@
       </ul></div>
       <div class="card-actions"><a class="project-live" href="https://fe-hubin-apps.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka demo Hubin Apps di tab baru">Lihat Website <span aria-hidden="true">↗</span></a></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="personal">
       <button class="card-h" aria-expanded="false">
         <span class="when">Proyek pribadi · 2026 · Live</span>
         <h3>Étudiant — Toko Jajanan Online</h3>
@@ -188,7 +197,7 @@
       </ul></div>
       <div class="card-actions"><a class="project-live" href="https://etudiant-ux.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka website Étudiant di tab baru">Lihat Website <span aria-hidden="true">↗</span></a></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="personal">
       <button class="card-h" aria-expanded="false">
         <span class="when">Proyek pribadi · 2026 · Live</span>
         <h3>ArctaBooth — Web Photobooth</h3>
@@ -203,7 +212,7 @@
       </ul></div>
       <div class="card-actions"><a class="project-live" href="https://photobooth-by-arctadapt.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka website ArctaBooth di tab baru">Lihat Website <span aria-hidden="true">↗</span></a></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="personal">
       <button class="card-h" aria-expanded="false">
         <span class="when">Proyek pribadi · 2026 · Live</span>
         <h3>Arsiva</h3>
@@ -217,7 +226,7 @@
       </ul></div>
       <div class="card-actions"><a class="project-live" href="https://v0-arsiva.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka website Arsiva di tab baru">Lihat Website <span aria-hidden="true">↗</span></a></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="personal">
       <button class="card-h" aria-expanded="false">
         <span class="when">Proyek pribadi · 2026 · Live Demo</span>
         <h3>School Sync — Integrated School Operations</h3>
@@ -233,7 +242,7 @@
       </ul></div>
       <div class="card-actions"><a class="project-live" href="https://school-sync-nextjs.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka demo School Sync di tab baru">Lihat Website <span aria-hidden="true">↗</span></a></div>
     </article>
-    <article class="card rv" data-tilt>
+    <article class="card rv" data-tilt data-category="personal">
       <button class="card-h" aria-expanded="false">
         <span class="when">Proyek pribadi · 2026 · Eksperimental</span>
         <h3>Arctify — Spotify Ad Blocker</h3>
@@ -250,6 +259,11 @@
       <div class="card-actions"><a class="project-live" href="https://github.com/arctadapt/Arctify/blob/main/docs/scanner.md" target="_blank" rel="noopener noreferrer" aria-label="Buka dokumentasi audit Arctify di tab baru">Lihat Dokumentasi <span aria-hidden="true">↗</span></a></div>
     </article>
   </div>
+  <nav id="project-pages" class="project-pages" aria-label="Navigasi halaman proyek" hidden>
+    <button type="button" id="project-prev" aria-controls="project-grid" disabled><span aria-hidden="true">←</span> Sebelumnya</button>
+    <span id="project-page-number" class="project-page-number"></span>
+    <button type="button" id="project-next" aria-controls="project-grid">Berikutnya <span aria-hidden="true">→</span></button>
+  </nav>
   <p class="more-link rv">Proyek pribadi lainnya (RPPO dan Pendataan Sekolah) ada di <a href="https://github.com/arctadapt" target="_blank" rel="noopener">GitHub</a>.</p>
 </section>
 
@@ -267,7 +281,7 @@
   <h2 class="rv">Mari bekerja sama</h2>
   <p class="sub rv">Terbuka untuk peran backend atau QA. Email adalah cara tercepat.</p>
   <a class="mail rv" href="mailto:mochammadsyamihardiana@gmail.com">mochammadsyamihardiana@gmail.com</a>
-  <p class="links rv"><a href="https://linkedin.com/in/syamihardyana" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/arctadapt" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/zsevenss" target="_blank" rel="noopener">Instagram</a><a href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
+  <p class="links rv"><a href="https://linkedin.com/in/syamihardyana" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/arctadapt" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/zsevenss" target="_blank" rel="noopener">Instagram</a><a href="cv.pdf?v=20261222" target="_blank" rel="noopener">CV (PDF)</a></p>
 </section>
 </main>
 <footer class="wrap foot">© <span id="year"></span> Sam</footer>
